@@ -1,0 +1,195 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  background: #11131a;
+  color: #f5f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgb(91 71 180 / 15%), transparent 48%),
+    #11131a;
+}
+
+.calculator {
+  width: min(100%, 390px);
+  padding: 28px;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 28px;
+  background: #1a1c25;
+  box-shadow: 0 28px 80px rgb(0 0 0 / 40%), inset 0 1px rgb(255 255 255 / 4%);
+}
+
+.calculator__header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 32px;
+}
+
+.calculator__eyebrow {
+  color: #a49bbf;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.calculator__title {
+  color: #f4f2fb;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.display {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 12px;
+  overflow: hidden;
+  padding: 16px 2px 24px;
+  text-align: right;
+}
+
+.display__expression {
+  min-height: 18px;
+  max-width: 100%;
+  overflow: hidden;
+  color: #9695a5;
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display__value {
+  max-width: 100%;
+  overflow: hidden;
+  color: #fff;
+  font-family: "DM Mono", monospace;
+  font-size: clamp(38px, 12vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.key {
+  min-width: 0;
+  height: 64px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: #262833;
+  color: #f4f3f8;
+  cursor: pointer;
+  font: 500 21px "DM Sans", sans-serif;
+  transition: background 140ms ease, transform 140ms ease, border-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:hover {
+  border-color: rgb(255 255 255 / 9%);
+  background: #30323e;
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.key:focus-visible {
+  outline: 2px solid #aa91ff;
+  outline-offset: 3px;
+}
+
+.key--utility {
+  background: #30313d;
+  color: #c4bfd4;
+  font-size: 17px;
+}
+
+.key--operator {
+  background: #302c41;
+  color: #c4aaff;
+  font-size: 24px;
+}
+
+.key--operator:hover {
+  background: #3a3450;
+}
+
+.key--operator.is-selected {
+  background: #6d51b9;
+  color: #fff;
+}
+
+.key--zero {
+  grid-column: span 1;
+}
+
+.key--equals {
+  background: #9878ee;
+  color: #fff;
+  font-size: 25px;
+  box-shadow: 0 6px 18px rgb(133 101 224 / 24%);
+}
+
+.key--equals:hover {
+  background: #a487f4;
+}
+
+.keyboard-hint {
+  margin: 20px 0 0;
+  color: #777987;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .keypad {
+    gap: 9px;
+  }
+
+  .key {
+    height: 58px;
+    border-radius: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
